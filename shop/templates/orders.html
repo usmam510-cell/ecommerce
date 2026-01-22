@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>My Orders</h2>
+
+{% for order in orders %}
+<div style="border:1px solid #ddd; padding:15px; margin-bottom:15px; display:flex; gap:20px;">
+    
+    <!-- Product Image -->
+    <img src="{{ order.product.image.url }}"
+         width="120"
+         height="120"
+         style="object-fit:cover; border-radius:8px;">
+
+<div class="card">
+    <h3>{{ order.product.name }}</h3>
+    <p>Price: ₹{{ order.price }}</p>
+    <p>Quantity: {{ order.quantity }}</p>
+    <p>Ordered on: {{ order.ordered_on }}</p>
+</div>
+{% empty %}
+<p>No orders yet</p>
+{% endfor %}
+
+{% endblock %}
